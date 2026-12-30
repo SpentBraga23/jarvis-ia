@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>JARVIS AI — Personal Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">J</div><div><b>JARVIS</b><span>PERSONAL AI</span></div></div>
+      <button class="new-chat" id="newChat">＋ <span>Новый диалог</span></button>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <div class="side-item active">◈ <span>AI Чат</span></div>
+      <div class="side-item muted">◉ <span>Голосовой режим</span><em>СКОРО</em></div>
+      <div class="side-item muted">⌘ <span>Инструменты</span><em>СКОРО</em></div>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><div><b>Система готова</b><small id="modelLabel">Проверяем подключение…</small></div>
+      </div>
+    </aside>
+
+    <section class="main">
+      <header class="topbar">
+        <div class="mobile-brand">JARVIS <span>AI</span></div>
+        <div class="top-right"><span class="secure">● ЗАЩИЩЁННОЕ ПОДКЛЮЧЕНИЕ</span><button class="logout" id="logout">Выйти</button></div>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div class="orb-wrap"><div class="orb"><div class="orb-core"></div></div></div>
+        <div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div>
+        <h1>Добро пожаловать.<br><span>Чем займёмся?</span></h1>
+        <p>Я JARVIS — твой ИИ-помощник. Задай вопрос, придумай проект или попроси помочь с задачей.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Помоги придумать и спланировать мой следующий проект."><span>✦</span><b>Новый проект</b><small>Идеи и план действий</small></button>
+          <button class="suggestion" data-prompt="Объясни сложную тему простыми словами."><span>⌘</span><b>Изучить тему</b><small>Понятные объяснения</small></button>
+          <button class="suggestion" data-prompt="Помоги написать программу и объясни код по шагам."><span>⌁</span><b>Написать код</b><small>Разработка и отладка</small></button>
+        </div>
+      </section>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+
+      <form class="composer" id="chatForm">
+        <textarea id="prompt" rows="1" maxlength="6000" placeholder="Напиши сообщение JARVIS..." aria-label="Сообщение"></textarea>
+        <div class="composer-bottom"><span>JARVIS AI <i>•</i> Проверяй важную информацию</span><button id="send" type="submit" aria-label="Отправить">↑</button></div>
+      </form>
+      <div class="footnote">JARVIS AI может ошибаться. Не отправляй пароли и личные данные.</div>
+    </section>
+  </main>
+
+  <section class="login-overlay" id="loginOverlay">
+    <form class="login-card" id="loginForm">
+      <div class="brand centered"><div class="brand-mark">J</div><div><b>JARVIS</b><span>PERSONAL AI</span></div></div>
+      <div class="eyebrow">PRIVATE ACCESS</div>
+      <h2>С возвращением</h2><p>Введи пароль своего личного сайта.</p>
+      <input id="sitePassword" type="password" placeholder="Пароль сайта" autocomplete="current-password" required>
+      <button class="login-button" type="submit">Войти в JARVIS <span>→</span></button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+  </section>
+  <script src="/app.js"></script>
+</body>
+</html>
